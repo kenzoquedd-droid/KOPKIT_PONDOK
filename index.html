@@ -2,185 +2,2815 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WhatsApp Eru</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>KOPKIT x SAVÈY Pondok | Online Order Real-time</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-database-compat.js"></script>
+    
     <style>
-        /* Reset dan Body Styling */
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
 
+        html {
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
         body {
-            font-family: 'Arial', sans-serif;
-            height: 100vh;
+            font-family: 'Montserrat', sans-serif;
+            background-color: #faf3e8;
+            color: #3c2e22;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        /* ===== CUSTOM SCROLLBAR ===== */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #e8d9cc;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #8b6e4b;
+            border-radius: 5px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #6b4f34;
+        }
+
+        /* ===== NAVBAR CLASSIC ===== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(44, 34, 24, 0.92);
+            backdrop-filter: blur(12px);
+            color: #f0e1d0;
+            padding: 18px 0;
+            z-index: 1000;
+            border-bottom: 2px solid #c4a27a;
+            box-shadow: 0 4px 30px rgba(0,0,0,0.1);
+            transition: all 0.4s;
+        }
+
+        .navbar.scrolled {
+            padding: 12px 0;
+            background: rgba(34, 24, 16, 0.95);
+        }
+
+        .nav-container {
             display: flex;
-            justify-content: center;
+            justify-content: space-between;
             align-items: center;
-            overflow: hidden;
-            background: linear-gradient(45deg, #0f0f23, #1a1a2e, #16213e, #1d1063);
-            background-size: 400% 400%;
-            animation: galaxyShift 40s ease infinite;
             position: relative;
         }
 
-        /* Animasi Latar Galaxy */
-        @keyframes galaxyShift {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: #eaceb0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            position: relative;
         }
 
-        /* Partikel Bintang untuk Efek Galaxy */
-        body::before {
+        .logo::after {
+            content: '✦';
+            font-size: 1.8rem;
+            margin-left: 8px;
+            color: #c4a27a;
+            font-weight: 300;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+        }
+
+        .nav-links a {
+            color: #f0e1d0;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.1rem;
+            letter-spacing: 0.5px;
+            position: relative;
+            padding: 5px 0;
+            transition: color 0.3s;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .nav-links a::before {
             content: '';
             position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #eaceb0;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #eaceb0;
+        }
+
+        .nav-links a:hover::before {
+            width: 100%;
+        }
+
+        .nav-links a.active {
+            color: #eaceb0;
+            font-weight: 600;
+        }
+
+        .nav-links a.active::before {
+            width: 100%;
+        }
+
+        /* ===== BUTTON KASIR ===== */
+        .kasir-btn-container {
+            position: relative;
+            margin-left: 20px;
+        }
+
+        .btn-kasir {
+            background: #b28b5c;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s;
+            border: 2px solid #eaceb0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn-kasir:hover {
+            background: #8b6e4b;
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(178, 139, 92, 0.4);
+        }
+
+        .btn-kasir i {
+            font-size: 1.2rem;
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #c0392b;
+            color: white;
+            border-radius: 50%;
+            width: 25px;
+            height: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 700;
+            border: 2px solid white;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        /* ===== LOGIN MODAL ===== */
+        .login-overlay {
+            position: fixed;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
-            background-image: 
-                radial-gradient(2px 2px at 20px 30px, #eee, transparent),
-                radial-gradient(2px 2px at 40px 70px, rgba(255,255,255,0.8), transparent),
-                radial-gradient(1px 1px at 90px 40px, #fff, transparent),
-                radial-gradient(1px 1px at 130px 80px, rgba(255,255,255,0.6), transparent),
-                radial-gradient(2px 2px at 160px 30px, #fff, transparent);
-            background-repeat: repeat;
-            background-size: 200px 100px;
-            animation: starsTwinkle 3s linear infinite;
-            opacity: 0.8;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 2500;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s;
         }
 
-        @keyframes starsTwinkle {
-            0%, 100% { opacity: 0.8; transform: translateY(0px) rotate(0deg); }
-            50% { opacity: 1; transform: translateY(-10px) rotate(1deg); }
-        }
-
-        /* Container Utama untuk Logo */
-        .whatsapp-container {
-            text-align: center;
-            z-index: 10;
+        .login-container {
+            background: #faf3e8;
+            border-radius: 40px;
+            padding: 50px;
+            max-width: 450px;
+            width: 90%;
+            border: 5px solid #c4a27a;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+            animation: slideUp 0.4s;
             position: relative;
         }
 
-        /* Judul Mewah */
-        h1 {
-            color: #ffd700; /* Emas mewah */
-            font-size: 2.5em;
-            margin-bottom: 20px;
-            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
-            animation: glow 2s ease-in-out infinite alternate;
-        }
-
-        @keyframes glow {
-            from { text-shadow: 0 0 10px rgba(255, 215, 0, 0.5); }
-            to { text-shadow: 0 0 20px rgba(255, 215, 0, 0.8), 0 0 30px rgba(255, 215, 0, 0.6); }
-        }
-
-        /* Logo WhatsApp Mewah */
-        .whatsapp-logo {
-            display: inline-block;
-            width: 120px;
-            height: 120px;
-            background: linear-gradient(135deg, #25d366, #128c7e); /* Hijau WhatsApp dengan gradasi mewah */
-            border-radius: 50%;
-            position: relative;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            box-shadow: 
-                0 0 20px rgba(37, 211, 102, 0.5),
-                inset 0 0 20px rgba(255, 255, 255, 0.1),
-                0 10px 30px rgba(0, 0, 0, 0.3);
-            animation: float 3s ease-in-out infinite;
-        }
-
-        .whatsapp-logo:hover {
-            transform: scale(1.1);
-            box-shadow: 
-                0 0 30px rgba(37, 211, 102, 0.8),
-                inset 0 0 30px rgba(255, 255, 255, 0.2),
-                0 15px 40px rgba(0, 0, 0, 0.4);
-        }
-
-        @keyframes float {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-10px); }
-        }
-
-        /* Ikon Telepon di Dalam Logo (Menggunakan CSS untuk Bentuk Sederhana) */
-        .whatsapp-logo::before {
-            content: '';
+        .login-container::before {
+            content: '🔐';
             position: absolute;
-            top: 50%;
+            top: -30px;
             left: 50%;
-            transform: translate(-50%, -50%);
+            transform: translateX(-50%);
+            font-size: 3rem;
+            background: #faf3e8;
+            padding: 10px 30px;
+            border-radius: 60px;
+            border: 3px solid #c4a27a;
+        }
+
+        .login-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: #2c241c;
+            text-align: center;
+            margin: 30px 0 20px;
+        }
+
+        .login-subtitle {
+            text-align: center;
+            color: #8b6e4b;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+
+        .login-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .login-input-group {
+            position: relative;
+        }
+
+        .login-input-group i {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #8b6e4b;
+            font-size: 1.2rem;
+        }
+
+        .login-input {
+            width: 100%;
+            padding: 18px 20px 18px 55px;
+            border: 2px solid #e8d9cc;
+            border-radius: 60px;
+            font-size: 1rem;
+            transition: all 0.3s;
+            background: white;
+        }
+
+        .login-input:focus {
+            outline: none;
+            border-color: #8b6e4b;
+            box-shadow: 0 0 0 4px rgba(139, 110, 75, 0.2);
+        }
+
+        .login-btn {
+            background: #8b6e4b;
+            color: white;
+            border: none;
+            padding: 18px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 20px;
+        }
+
+        .login-btn:hover {
+            background: #6b4f34;
+            transform: scale(1.02);
+            box-shadow: 0 10px 25px rgba(139, 110, 75, 0.4);
+        }
+
+        .login-error {
+            color: #c0392b;
+            text-align: center;
+            margin-top: 15px;
+            font-weight: 600;
+            display: none;
+        }
+
+        /* ===== DASHBOARD KASIR ===== */
+        .dashboard-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(8px);
+            z-index: 2000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s;
+        }
+
+        .dashboard-container {
+            width: 95%;
+            max-width: 1400px;
+            height: 90vh;
+            background: #faf3e8;
+            border-radius: 40px;
+            overflow: hidden;
+            display: flex;
+            border: 5px solid #c4a27a;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+            animation: slideUp 0.4s;
+        }
+
+        .dashboard-sidebar {
+            width: 300px;
+            background: #2c241c;
+            color: #f0e1d0;
+            padding: 30px 20px;
+            display: flex;
+            flex-direction: column;
+            border-right: 3px solid #b28b5c;
+        }
+
+        .dashboard-sidebar h3 {
+            color: #eaceb0;
+            margin-bottom: 30px;
+            font-size: 1.8rem;
+            text-align: center;
+            border-bottom: 2px solid #b28b5c;
+            padding-bottom: 20px;
+        }
+
+        .dashboard-menu {
+            flex: 1;
+        }
+
+        .dashboard-menu-item {
+            padding: 15px 20px;
+            margin-bottom: 10px;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-weight: 500;
+        }
+
+        .dashboard-menu-item i {
+            width: 25px;
+            color: #b28b5c;
+        }
+
+        .dashboard-menu-item:hover {
+            background: #3c342c;
+            transform: translateX(5px);
+        }
+
+        .dashboard-menu-item.active {
+            background: #b28b5c;
+            color: white;
+        }
+
+        .dashboard-menu-item.active i {
+            color: white;
+        }
+
+        .dashboard-content {
+            flex: 1;
+            padding: 30px;
+            overflow-y: auto;
+            background: #fcf9f5;
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 3px dashed #b28b5c;
+        }
+
+        .dashboard-header h2 {
+            font-size: 2.2rem;
+            color: #2c241c;
+        }
+
+        .btn-close-dashboard {
+            background: #c0392b;
+            color: white;
+            border: none;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-close-dashboard:hover {
+            background: #a03022;
+            transform: rotate(90deg);
+        }
+
+        /* ===== TABEL PESANAN ===== */
+        .orders-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .orders-table th {
+            background: #2c241c;
+            color: #eaceb0;
+            padding: 15px;
+            font-weight: 600;
+        }
+
+        .orders-table td {
+            padding: 15px;
+            border-bottom: 1px solid #e8d9cc;
+        }
+
+        .orders-table tr:hover {
+            background: #fcf9f5;
+        }
+
+        .status-badge {
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .status-menunggu {
+            background: #f39c12;
+            color: white;
+        }
+
+        .status-diproses {
+            background: #3498db;
+            color: white;
+        }
+
+        .status-selesai {
+            background: #27ae60;
+            color: white;
+        }
+
+        .btn-action {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            margin: 0 5px;
+        }
+
+        .btn-proses {
+            background: #3498db;
+            color: white;
+        }
+
+        .btn-proses:hover {
+            background: #2980b9;
+        }
+
+        .btn-selesai {
+            background: #27ae60;
+            color: white;
+        }
+
+        .btn-selesai:hover {
+            background: #229954;
+        }
+
+        .btn-hapus {
+            background: #c0392b;
+            color: white;
+        }
+
+        .btn-hapus:hover {
+            background: #a03022;
+        }
+
+        .btn-print {
+            background: #8b6e4b;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-print:hover {
+            background: #6b4f34;
+            transform: scale(1.05);
+        }
+
+        /* ===== STATISTIK CARD ===== */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            text-align: center;
+            border: 1px solid #e8d9cc;
+            transition: all 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        .stat-card i {
+            font-size: 2.5rem;
+            color: #b28b5c;
+            margin-bottom: 10px;
+        }
+
+        .stat-card h4 {
+            font-size: 1.8rem;
+            color: #2c241c;
+        }
+
+        .stat-card p {
+            color: #6b5a4b;
+            font-weight: 500;
+        }
+
+        .pendapatan-card {
+            background: linear-gradient(135deg, #2c241c, #4a3728);
+            color: #eaceb0;
+        }
+
+        .pendapatan-card i {
+            color: #f1c40f;
+        }
+
+        .pendapatan-card h4 {
+            color: white;
+            font-size: 2.2rem;
+        }
+
+        .pendapatan-card p {
+            color: #eaceb0;
+        }
+
+        /* ===== KALKULATOR PENDAPATAN ===== */
+        .kalkulator-container {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            margin-top: 30px;
+            border: 2px solid #b28b5c;
+        }
+
+        .kalkulator-title {
+            font-size: 1.5rem;
+            color: #2c241c;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .kalkulator-title i {
+            color: #f1c40f;
+        }
+
+        .kalkulator-display {
+            background: #2c241c;
+            color: #eaceb0;
+            padding: 20px;
+            border-radius: 15px;
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-align: right;
+            font-family: 'Courier New', monospace;
+            margin-bottom: 20px;
+            border: 2px solid #b28b5c;
+        }
+
+        .kalkulator-buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        .kalkulator-btn {
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: #f0e1d0;
+        }
+
+        .kalkulator-btn:hover {
+            background: #b28b5c;
+            color: white;
+            transform: scale(0.95);
+        }
+
+        .kalkulator-btn.operator {
+            background: #8b6e4b;
+            color: white;
+        }
+
+        .kalkulator-btn.operator:hover {
+            background: #6b4f34;
+        }
+
+        .kalkulator-btn.equals {
+            background: #27ae60;
+            color: white;
+            grid-column: span 2;
+        }
+
+        .kalkulator-btn.clear {
+            background: #c0392b;
+            color: white;
+        }
+
+        /* ===== RIWAYAT PESANAN ===== */
+        .history-list {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 30px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .history-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 1px solid #e8d9cc;
+        }
+
+        .history-item:last-child {
+            border-bottom: none;
+        }
+
+        .history-info h4 {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+
+        .history-info p {
+            color: #6b5a4b;
+            font-size: 0.9rem;
+        }
+
+        .history-status {
+            color: #27ae60;
+            font-weight: 600;
+        }
+
+        .print-section {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            border: 2px dashed #b28b5c;
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .print-preview {
+            background: #fcf9f5;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+            max-height: 300px;
+            overflow-y: auto;
+            border: 1px solid #e8d9cc;
+            text-align: left;
+            font-size: 0.9rem;
+        }
+
+        /* ===== MODAL PESANAN ===== */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(5px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 3000;
+        }
+
+        .modal-container {
+            background: #faf3e8;
+            border-radius: 30px;
+            padding: 40px;
+            max-width: 450px;
+            width: 90%;
+            border: 3px solid #c4a27a;
+            position: relative;
+            z-index: 3001;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: #8b6e4b;
+            transition: color 0.3s;
+        }
+
+        .modal-close:hover {
+            color: #c0392b;
+        }
+
+        .modal-title {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            text-align: center;
+            color: #2c241c;
+        }
+
+        .order-detail {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 25px;
+            border: 1px solid #e8d9cc;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2c241c;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid #e8d9cc;
+            border-radius: 50px;
+            font-size: 1rem;
+            transition: all 0.3s;
+            background: white;
+            color: #2c241c;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #8b6e4b;
+            box-shadow: 0 0 0 3px rgba(139, 110, 75, 0.2);
+        }
+
+        .form-group input::placeholder {
+            color: #b5a18c;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn-modal {
+            flex: 1;
+            padding: 15px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s;
+            font-size: 1rem;
+        }
+
+        .btn-modal-confirm {
+            background: #8b6e4b;
+            color: white;
+        }
+
+        .btn-modal-confirm:hover {
+            background: #6b4f34;
+            transform: scale(1.02);
+        }
+
+        .btn-modal-cancel {
+            background: #e8d9cc;
+            color: #2c241c;
+        }
+
+        .btn-modal-cancel:hover {
+            background: #d4bc9c;
+            transform: scale(1.02);
+        }
+
+        /* ===== NOTIFIKASI ===== */
+        .notification {
+            position: fixed;
+            top: 100px;
+            right: 30px;
+            background: #2c241c;
+            color: #eaceb0;
+            padding: 20px 30px;
+            border-radius: 60px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            z-index: 3500;
+            animation: slideInRight 0.3s;
+            border-left: 5px solid #eaceb0;
+        }
+
+        .notification.fade-out {
+            animation: fadeOut 0.3s forwards;
+        }
+
+        @keyframes slideInRight {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        @keyframes fadeOut {
+            to { opacity: 0; transform: translateX(100%); }
+        }
+
+        /* ===== SOCIAL MEDIA FLOATING BUTTONS ===== */
+        .social-floating {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            z-index: 1500;
+        }
+
+        .social-floating-btn {
             width: 60px;
             height: 60px;
-            background: #fff;
             border-radius: 50%;
-            box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.2);
+            background: #25D366;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+            cursor: pointer;
+            border: none;
         }
 
-        .whatsapp-logo::after {
+        .social-floating-btn.whatsapp {
+            background: #25D366;
+        }
+
+        .social-floating-btn.instagram {
+            background: linear-gradient(45deg, #f09433, #d62976, #962fbf, #4f5bd5);
+        }
+
+        .social-floating-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+        }
+
+        /* ===== PRINT STYLES ===== */
+        @media print {
+            @page {
+                size: A4;
+                margin: 1cm;
+            }
+            
+            body * {
+                visibility: hidden;
+            }
+            
+            .print-section, .print-section * {
+                visibility: visible;
+            }
+            
+            .print-section {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                background: white;
+                color: black;
+                padding: 20px;
+                font-size: 11pt;
+                page-break-after: avoid;
+                page-break-before: avoid;
+                page-break-inside: avoid;
+            }
+            
+            .print-preview {
+                max-height: none;
+                overflow: visible;
+                background: white;
+                border: none;
+                padding: 0;
+            }
+            
+            table {
+                width: 100%;
+                border-collapse: collapse;
+            }
+            
+            th {
+                background: #f0f0f0;
+                padding: 8px;
+                border: 1px solid #333;
+            }
+            
+            td {
+                padding: 8px;
+                border: 1px solid #ccc;
+            }
+            
+            .btn-print, .btn-close-dashboard, .dashboard-menu, .dashboard-header button,
+            .dashboard-sidebar, .history-list, .dashboard-header {
+                display: none !important;
+            }
+        }
+
+        /* ===== MENU SECTION ===== */
+        .hero {
+            height: 100vh;
+            min-height: 700px;
+            background: linear-gradient(rgba(30, 20, 10, 0.65), rgba(20, 12, 5, 0.8)), 
+                        url('https://images.pexels.com/photos/129207/pexels-photo-129207.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2');
+            background-size: cover;
+            background-position: center 40%;
+            background-attachment: fixed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+
+        .hero::after {
+            content: '☕';
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 2rem;
+            color: #eaceb0;
+            opacity: 0.7;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateX(-50%) translateY(0);}
+            40% {transform: translateX(-50%) translateY(-20px);}
+            60% {transform: translateX(-50%) translateY(-10px);}
+        }
+
+        .hero-content {
+            max-width: 900px;
+            padding: 0 20px;
+        }
+
+        .hero-subtitle {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            letter-spacing: 6px;
+            margin-bottom: 10px;
+            color: #eaceb0;
+            text-transform: uppercase;
+            animation: fadeInDown 1.2s;
+        }
+
+        .hero-title {
+            font-size: 5.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            text-shadow: 3px 3px 8px rgba(0,0,0,0.5);
+            line-height: 1.1;
+            animation: fadeInUp 1.2s 0.2s both;
+        }
+
+        .hero-title span {
+            color: #eaceb0;
+            font-style: italic;
+            font-weight: 700;
+        }
+
+        .hero-divider {
+            width: 150px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #eaceb0, transparent);
+            margin: 25px auto;
+            animation: fadeIn 1.5s 0.4s both;
+        }
+
+        .hero-description {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto 35px;
+            font-weight: 300;
+            letter-spacing: 1px;
+            animation: fadeInUp 1.2s 0.6s both;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 25px;
+            background: rgba(44, 34, 24, 0.5);
+            backdrop-filter: blur(8px);
+            padding: 15px 35px;
+            border-radius: 60px;
+            border: 1px solid rgba(234, 206, 176, 0.4);
+            margin-top: 20px;
+            animation: fadeInUp 1.2s 0.8s both;
+        }
+
+        .hero-rating i {
+            color: #eaceb0;
+        }
+
+        .hero-hours i {
+            color: #a8c9b0;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 42px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            border: none;
+            cursor: pointer;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .btn::before {
             content: '';
             position: absolute;
-            top: 55%;
-            left: 55%;
-            transform: translate(-50%, -50%) rotate(0deg);
-            width: 30px;
-            height: 40px;
-            border: 3px solid #25d366;
-            border-radius: 50px;
-            border-top: none;
-            border-right: none;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.6s;
+            z-index: -1;
         }
 
-        /* Link WhatsApp */
-        .whatsapp-link {
-            display: block;
-            margin-top: 20px;
-            padding: 10px 20px;
-            background: linear-gradient(135deg, #ffd700, #ffed4e);
-            color: #0f0f23;
-            text-decoration: none;
-            border-radius: 25px;
-            font-weight: bold;
-            font-size: 1.2em;
-            transition: all 0.3s ease;
-            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.3);
+        .btn:hover::before {
+            left: 100%;
         }
 
-        .whatsapp-link:hover {
-            background: linear-gradient(135deg, #ffed4e, #ffd700);
-            transform: translateY(-2px);
-            box-shadow: 0 7px 20px rgba(255, 215, 0, 0.5);
+        .btn-primary {
+            background: #8b6e4b;
+            color: white;
+            box-shadow: 0 8px 25px rgba(100, 70, 40, 0.4);
         }
 
-        /* Instruksi untuk Mengganti Link */
-        .instructions {
-            margin-top: 30px;
-            color: #ffd700;
-            font-size: 0.9em;
+        .btn-primary:hover {
+            background: #6b4f34;
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 15px 35px rgba(80, 50, 20, 0.5);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: white;
+            border: 2px solid #eaceb0;
+        }
+
+        .btn-outline:hover {
+            background: rgba(234, 206, 176, 0.15);
+            border-color: white;
+            transform: translateY(-5px);
+        }
+
+        .section-header {
             text-align: center;
-            opacity: 0.8;
+            margin-bottom: 70px;
+        }
+
+        .section-subtitle {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            color: #b28b5c;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin-bottom: 10px;
+        }
+
+        .section-header h2 {
+            font-size: 3.5rem;
+            color: #2c241c;
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 2px;
+            background: #b28b5c;
+        }
+
+        .section-header h2::before {
+            content: '✦';
+            position: absolute;
+            bottom: -28px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 1.2rem;
+            color: #b28b5c;
+            background: #faf3e8;
+            padding: 0 10px;
+        }
+
+        .about {
+            padding: 120px 0;
+            background: white;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 70px;
+            align-items: center;
+        }
+
+        .about-content h3 {
+            font-size: 2.8rem;
+            margin-bottom: 25px;
+        }
+
+        .about-image {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 25px 25px 50px rgba(0,0,0,0.2);
+        }
+
+        .about-image img {
+            width: 100%;
+            display: block;
+        }
+
+        .menu {
+            padding: 120px 0;
+            background: #faf3e8;
+        }
+
+        .menu-categories {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 60px;
+            flex-wrap: wrap;
+        }
+
+        .menu-cat-btn {
+            padding: 12px 32px;
+            border-radius: 40px;
+            background: white;
+            border: 1px solid #d4bc9c;
+            font-weight: 600;
+            color: #3c2e22;
+            cursor: pointer;
+            transition: all 0.4s;
+            font-size: 1rem;
+            font-family: 'Playfair Display', serif;
+            letter-spacing: 1px;
+        }
+
+        .menu-cat-btn:hover,
+        .menu-cat-btn.active {
+            background: #8b6e4b;
+            color: white;
+            border-color: #8b6e4b;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 35px;
+        }
+
+        .menu-item {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(60, 40, 20, 0.1);
+            transition: all 0.4s;
+            border: 1px solid #e8d9cc;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 30px 50px rgba(80, 50, 20, 0.2);
+        }
+
+        .menu-item-img {
+            height: 220px;
+            overflow: hidden;
+        }
+
+        .menu-item-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s;
+        }
+
+        .menu-item:hover .menu-item-img img {
+            transform: scale(1.1);
+        }
+
+        .menu-item-content {
+            padding: 25px;
+        }
+
+        .menu-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            border-bottom: 1px dashed #d4bc9c;
+            padding-bottom: 12px;
+        }
+
+        .menu-item-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .menu-item-price {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #8b6e4b;
+        }
+
+        .menu-item-desc {
+            color: #5c4c3c;
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+
+        .menu-tags {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .menu-tag {
+            background: #f0e1d0;
+            padding: 5px 15px;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #4a3728;
+        }
+
+        .btn-order {
+            width: 100%;
+            padding: 12px;
+            background: #8b6e4b;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-size: 1rem;
+        }
+
+        .btn-order:hover {
+            background: #6b4f34;
+            transform: scale(1.02);
+        }
+
+        .fasilitas {
+            padding: 120px 0;
+            background: white;
+        }
+
+        .fasilitas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+        }
+
+        .fasilitas-card {
+            background: #faf3e8;
+            padding: 40px;
+            border-radius: 30px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .fasilitas-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .fasilitas-icon {
+            width: 80px;
+            height: 80px;
+            background: #e8d9cc;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 2rem;
+        }
+
+        .gallery {
+            padding: 120px 0;
+            background: #faf3e8;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            height: 300px;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, black, transparent);
+            color: white;
+            padding: 20px;
+        }
+
+        .kontak {
+            padding: 120px 0;
+            background: white;
+        }
+
+        .kontak-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+        }
+
+        .kontak-info {
+            background: #faf3e8;
+            padding: 40px;
+            border-radius: 30px;
+        }
+
+        .info-item {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .info-icon {
+            width: 50px;
+            height: 50px;
+            background: #e8d9cc;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .map-container {
+            border-radius: 30px;
+            overflow: hidden;
+            height: 450px;
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+        }
+
+        .footer {
+            background: #2c241c;
+            color: #d4bc9c;
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 50px;
+            margin-bottom: 40px;
+        }
+
+        .footer-logo {
+            font-size: 2rem;
+            color: #eaceb0;
+            margin-bottom: 20px;
+        }
+
+        .footer-links h4 {
+            color: #eaceb0;
+            margin-bottom: 20px;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #d4bc9c;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: #eaceb0;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #4a3728;
+        }
+
+        @media (max-width: 1024px) {
+            .about-grid,
+            .kontak-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .dashboard-container {
+                flex-direction: column;
+            }
+            
+            .dashboard-sidebar {
+                width: 100%;
+                border-right: none;
+                border-bottom: 3px solid #b28b5c;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero-title {
+                font-size: 3rem;
+            }
+            
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .kalkulator-buttons {
+                grid-template-columns: repeat(3, 1fr);
+            }
         }
     </style>
 </head>
 <body>
-    <div class="whatsapp-container">
-        <h1>Erutd M Thalif</h1>
-        <a href="https://web.whatsapp.com" class="whatsapp-logo" target="_blank" rel="noopener noreferrer">
-            <!-- Logo WhatsApp dibuat dengan CSS untuk pure code -->
-        </a>
-        <a href="https://web.whatsapp.com" class="whatsapp-link" target="_blank" rel="noopener noreferrer">
-            NGAK JELAS
-        </a>
-        <p class="instructions">
-            <strong>Untuk mengganti link WhatsApp Anda:</strong><br>
-            Ganti "https://web.whatsapp.com" dengan nomor Anda (contoh: https://wa.me/62xxxxxxxxxx).<br>
-            Pastikan nomor dimulai dengan kode negara tanpa + atau 0 awal.
-        </p>
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <div class="container nav-container">
+            <div class="logo">KOPKIT x SAVÈY</div>
+            <div style="display: flex; align-items: center;">
+                <div class="nav-links">
+                    <a href="#beranda" class="nav-link">Beranda</a>
+                    <a href="#tentang" class="nav-link">Tentang</a>
+                    <a href="#menu" class="nav-link">Menu</a>
+                    <a href="#fasilitas" class="nav-link">Fasilitas</a>
+                    <a href="#gallery" class="nav-link">Galeri</a>
+                    <a href="#kontak" class="nav-link">Kontak</a>
+                </div>
+                <div class="kasir-btn-container">
+                    <button class="btn-kasir" id="kasirButton">
+                        <i class="fas fa-cash-register"></i> Kasir
+                        <span class="notification-badge" id="kasirNotification" style="display: none;">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- LOGIN MODAL -->
+    <div class="login-overlay" id="loginModal">
+        <div class="login-container">
+            <h2 class="login-title">Kasir Login</h2>
+            <div class="login-subtitle">Masuk ke dashboard kasir</div>
+            <div class="login-form">
+                <div class="login-input-group">
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" class="login-input" id="loginEmail" placeholder="Email" value="kopkit@gmail.com">
+                </div>
+                <div class="login-input-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" class="login-input" id="loginPassword" placeholder="Password" value="kopkit123">
+                </div>
+                <button class="login-btn" id="loginButton">
+                    <i class="fas fa-sign-in-alt"></i> Masuk ke Dashboard
+                </button>
+                <div class="login-error" id="loginError">Email atau password salah!</div>
+            </div>
+        </div>
     </div>
+
+    <!-- DASHBOARD KASIR -->
+    <div class="dashboard-overlay" id="dashboardOverlay">
+        <div class="dashboard-container">
+            <!-- Sidebar Dashboard -->
+            <div class="dashboard-sidebar">
+                <h3>KOPKIT x SAVÈY</h3>
+                <div class="dashboard-menu">
+                    <div class="dashboard-menu-item" data-section="orders">
+                        <i class="fas fa-clipboard-list"></i> Pesanan Masuk
+                    </div>
+                    <div class="dashboard-menu-item" data-section="process">
+                        <i class="fas fa-cogs"></i> Sedang Diproses
+                    </div>
+                    <div class="dashboard-menu-item" data-section="history">
+                        <i class="fas fa-history"></i> Riwayat Pesanan
+                    </div>
+                    <div class="dashboard-menu-item" data-section="stats">
+                        <i class="fas fa-chart-bar"></i> Statistik + Kalkulator
+                    </div>
+                    <div class="dashboard-menu-item" data-section="settings">
+                        <i class="fas fa-cog"></i> Pengaturan
+                    </div>
+                </div>
+                <div style="margin-top: auto; padding-top: 20px;">
+                    <div style="background: #3c342c; padding: 15px; border-radius: 15px; text-align: center;">
+                        <i class="fas fa-user-circle" style="font-size: 2rem; color: #b28b5c;"></i>
+                        <p style="margin-top: 5px; color: #eaceb0;">Kasir: Admin</p>
+                        <p style="color: #a8c9b0; font-size: 0.8rem;">Online • Real-time</p>
+                        <button id="logoutButton" style="margin-top: 10px; padding: 5px 15px; background: #c0392b; color: white; border: none; border-radius: 20px; cursor: pointer;">Logout</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Content Dashboard -->
+            <div class="dashboard-content" id="dashboardContent">
+                <div style="text-align: center; padding: 50px; color: #8b6e4b;">
+                    <i class="fas fa-hand-pointer" style="font-size: 3rem;"></i>
+                    <h3>Pilih menu di samping untuk memulai</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL PESANAN -->
+    <div class="modal-overlay" id="orderModal">
+        <div class="modal-container">
+            <div class="modal-close" id="closeModal"><i class="fas fa-times"></i></div>
+            <h2 class="modal-title">Pesan Sekarang</h2>
+            <div class="order-detail" id="orderDetail"></div>
+            <div class="form-group">
+                <label for="customerName">Nama Lengkap</label>
+                <input type="text" id="customerName" placeholder="Masukkan nama Anda..." autocomplete="off">
+            </div>
+            <div class="modal-actions">
+                <button class="btn-modal btn-modal-cancel" id="cancelOrder">Batal</button>
+                <button class="btn-modal btn-modal-confirm" id="confirmOrder">Ya, Pesan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- NOTIFIKASI -->
+    <div id="notification" style="display: none;"></div>
+
+    <!-- SOCIAL MEDIA FLOATING BUTTONS -->
+    <div class="social-floating">
+        <a href="https://wa.me/6281234567890?text=Halo%20KOPKIT%20x%20SAV%C3%88Y%2C%20saya%20mau%20tanya%20tentang%20menu" target="_blank" class="social-floating-btn whatsapp">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+        <a href="https://instagram.com/kopkit.savey.pondok" target="_blank" class="social-floating-btn instagram">
+            <i class="fab fa-instagram"></i>
+        </a>
+    </div>
+
+    <!-- HERO SECTION -->
+    <section id="beranda" class="hero">
+        <div class="hero-content">
+            <div class="hero-subtitle" data-aos="fade-down">WELCOME TO</div>
+            <h1 class="hero-title" data-aos="fade-up">KOPKIT <span>x</span> SAVÈY <br>Pondok</h1>
+            <div class="hero-divider"></div>
+            <p class="hero-description">Classic Ambiance • 24 Hours • Since 2023</p>
+            <div class="hero-badge">
+                <div class="hero-rating">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    <span>5.0</span>
+                </div>
+                <span>•</span>
+                <div class="hero-hours">
+                    <i class="fas fa-clock"></i> Buka 24 Jam
+                </div>
+            </div>
+            <div style="margin-top: 40px;">
+                <a href="#menu" class="btn btn-primary"><i class="fas fa-mug-hot"></i> Lihat Menu</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="tentang" class="about">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <div class="section-subtitle">OUR STORY</div>
+                <h2>Tentang Kami</h2>
+            </div>
+            <div class="about-grid">
+                <div class="about-content" data-aos="fade-right">
+                    <h3>Classic Coffee Experience in The Heart of Padang</h3>
+                    <p>Berdiri sejak 2023, KOPKIT x SAVÈY Pondok hadir sebagai ruang ketiga dengan sentuhan klasik dan elegan. Kami menggabungkan cita rasa kopi Nusantara dengan suasana vintage yang hangat dan nyaman.</p>
+                    <p>Buka 24 jam non-stop, kafe ini menjadi saksi bisu ribuan cerita dari para penikmat kopi.</p>
+                    <p><i class="fas fa-globe"></i> <strong>Online Order 24/7</strong> - Pesan dari mana saja!</p>
+                </div>
+                <div class="about-image" data-aos="fade-left">
+                    <img src="https://images.pexels.com/photos/2290753/pexels-photo-2290753.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Interior">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MENU SECTION -->
+    <section id="menu" class="menu">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <div class="section-subtitle">SIGNATURE SELECTION</div>
+                <h2>Menu & Minuman</h2>
+                <p style="color: #27ae60; margin-top: 10px;">
+                    <i class="fas fa-check-circle"></i> Online Order • Real-time Notifikasi
+                </p>
+            </div>
+            
+            <div class="menu-categories" data-aos="fade-up">
+                <button class="menu-cat-btn active" data-category="all">Semua</button>
+                <button class="menu-cat-btn" data-category="coffee">Kopi</button>
+                <button class="menu-cat-btn" data-category="noncoffee">Non-Kopi</button>
+                <button class="menu-cat-btn" data-category="food">Makanan</button>
+                <button class="menu-cat-btn" data-category="snack">Camilan</button>
+            </div>
+            
+            <div class="menu-grid" id="menu-grid"></div>
+        </div>
+    </section>
+
+    <!-- FASILITAS SECTION -->
+    <section id="fasilitas" class="fasilitas">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <div class="section-subtitle">COMFORT & ELEGANCE</div>
+                <h2>Fasilitas</h2>
+            </div>
+            <div class="fasilitas-grid">
+                <div class="fasilitas-card" data-aos="flip-left">
+                    <div class="fasilitas-icon"><i class="fas fa-wifi"></i></div>
+                    <h3>Wi-Fi Premium</h3>
+                    <p>Koneksi 100 Mbps stabil untuk video conference</p>
+                </div>
+                <div class="fasilitas-card" data-aos="flip-left" data-aos-delay="100">
+                    <div class="fasilitas-icon"><i class="fas fa-plug"></i></div>
+                    <h3>Power Ports</h3>
+                    <p>Stopkontak di setiap meja</p>
+                </div>
+                <div class="fasilitas-card" data-aos="flip-left" data-aos-delay="200">
+                    <div class="fasilitas-icon"><i class="fas fa-music"></i></div>
+                    <h3>Live Music</h3>
+                    <p>Setiap Jumat & Sabtu malam</p>
+                </div>
+                <div class="fasilitas-card" data-aos="flip-left" data-aos-delay="300">
+                    <div class="fasilitas-icon"><i class="fas fa-parking"></i></div>
+                    <h3>Parkir Luas</h3>
+                    <p>Area parkir aman dan luas</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALLERY SECTION -->
+    <section id="gallery" class="gallery">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <div class="section-subtitle">VISUAL STORIES</div>
+                <h2>Galeri Foto</h2>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item" data-aos="zoom-in">
+                    <img src="https://images.pexels.com/photos/8279878/pexels-photo-8279878.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Suasana">
+                    <div class="gallery-overlay">Classic Interior</div>
+                </div>
+                <div class="gallery-item" data-aos="zoom-in" data-aos-delay="100">
+                    <img src="https://images.pexels.com/photos/312418/pexels-photo-312418.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Kopi">
+                    <div class="gallery-overlay">Signature Coffee</div>
+                </div>
+                <div class="gallery-item" data-aos="zoom-in" data-aos-delay="200">
+                    <img src="https://images.pexels.com/photos/1279330/pexels-photo-1279330.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Makanan">
+                    <div class="gallery-overlay">Gourmet Dishes</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- KONTAK SECTION -->
+    <section id="kontak" class="kontak">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <div class="section-subtitle">GET IN TOUCH</div>
+                <h2>Kontak & Lokasi</h2>
+            </div>
+            <div class="kontak-grid">
+                <div class="kontak-info" data-aos="fade-right">
+                    <div class="info-item">
+                        <div class="info-icon"><i class="fas fa-map-marker-alt"></i></div>
+                        <div>
+                            <h4>Alamat</h4>
+                            <p>Jl. Pondok No.106, Padang</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon"><i class="fas fa-phone-alt"></i></div>
+                        <div>
+                            <h4>Telepon / WhatsApp</h4>
+                            <p>+62 812-3456-7890</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon"><i class="fas fa-clock"></i></div>
+                        <div>
+                            <h4>Jam Operasional</h4>
+                            <p>24 Jam Setiap Hari</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon"><i class="fas fa-globe"></i></div>
+                        <div>
+                            <h4>Online Order</h4>
+                            <p>24/7 • Real-time Notifikasi</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="map-container" data-aos="fade-left">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3989.123456789!2d100.354321!3d-0.987654!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMMKwNTknMTUuNiJTIDEwMMKwMjEnMTUuNSJF!5e0!3m2!1sid!2sid!4v1234567890" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <div class="footer-logo">KOPKIT x SAVÈY</div>
+                    <p>"Where classic meets comfort, 24 hours a day."</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Jelajahi</h4>
+                    <ul>
+                        <li><a href="#beranda">Beranda</a></li>
+                        <li><a href="#menu">Menu</a></li>
+                        <li><a href="#kontak">Kontak</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>© 2025 KOPKIT x SAVÈY Pondok. Real-time Online Order System</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- AOS JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <script>
+        // ===== FIREBASE CONFIGURATION =====
+        // Ganti dengan konfigurasi Firebase Anda sendiri
+        const firebaseConfig = {
+            apiKey: "AIzaSyDummyKeyForDemoPurposes",
+            authDomain: "kopkit-savey.firebaseapp.com",
+            databaseURL: "https://kopkit-savey-default-rtdb.firebaseio.com",
+            projectId: "kopkit-savey",
+            storageBucket: "kopkit-savey.appspot.com",
+            messagingSenderId: "123456789012",
+            appId: "1:123456789012:web:abc123def456"
+        };
+
+        // Inisialisasi Firebase
+        let database = null;
+        let firebaseInitialized = false;
+        
+        try {
+            firebase.initializeApp(firebaseConfig);
+            database = firebase.database();
+            firebaseInitialized = true;
+            console.log("✅ Firebase connected successfully - Real-time mode ON");
+        } catch (error) {
+            console.warn("⚠️ Firebase not connected, using localStorage fallback", error);
+        }
+
+        // ===== DATA MENU =====
+        const menuData = [
+            { id: 1, name: "Savèy Latte", price: 32000, priceFormat: "32K", category: "coffee", desc: "Espresso dengan susu segar dan sentuhan gula aren", tags: ["Best Seller", "Signature"], image: "https://images.pexels.com/photos/312418/pexels-photo-312418.jpeg?auto=compress&cs=tinysrgb&w=600" },
+            { id: 2, name: "KOPKIT Robusta", price: 25000, priceFormat: "25K", category: "coffee", desc: "Kopi robusta pilihan dari Solok", tags: ["Traditional"], image: "https://images.pexels.com/photos/302899/pexels-photo-302899.jpeg?auto=compress&cs=tinysrgb&w=600" },
+            { id: 3, name: "Caramel Macchiato", price: 35000, priceFormat: "35K", category: "coffee", desc: "Perpaduan espresso, susu, dan saus karamel", tags: ["Sweet"], image: "https://images.pexels.com/photos/5801783/pexels-photo-5801783.jpeg?auto=compress&cs=tinysrgb&w=600" },
+            { id: 4, name: "Chocolate Savèy", price: 30000, priceFormat: "30K", category: "noncoffee", desc: "Minuman cokelat blend dengan keju khas", tags: ["Signature"], image: "https://images.pexels.com/photos/8279878/pexels-photo-8279878.jpeg?auto=compress&cs=tinysrgb&w=600" },
+            { id: 5, name: "Red Velvet Latte", price: 32000, priceFormat: "32K", category: "noncoffee", desc: "Minuman creamy red velvet", tags: ["Creamy"], image: "https://images.pexels.com/photos/7656430/pexels-photo-7656430.jpeg?auto=compress&cs=tinysrgb&w=600" },
+            { id: 6, name: "Nasi Goreng", price: 38000, priceFormat: "38K", category: "food", desc: "Nasi goreng kampung dengan bumbu tradisional", tags: ["Main Course"], image: "https://images.pexels.com/photos/10599066/pexels-photo-10599066.jpeg?auto=compress&cs=tinysrgb&w=600" },
+            { id: 7, name: "French Fries", price: 22000, priceFormat: "22K", category: "snack", desc: "Kentang goreng renyah dengan saus", tags: ["Crispy"], image: "https://images.pexels.com/photos/1586942/pexels-photo-1586942.jpeg?auto=compress&cs=tinysrgb&w=600" },
+            { id: 8, name: "Mie Aceh", price: 42000, priceFormat: "42K", category: "food", desc: "Mie dengan bumbu kari pedas khas Aceh", tags: ["Spicy"], image: "https://images.pexels.com/photos/1279330/pexels-photo-1279330.jpeg?auto=compress&cs=tinysrgb&w=600" },
+            { id: 9, name: "Pisang Goreng", price: 18000, priceFormat: "18K", category: "snack", desc: "Pisang kepok goreng dengan topping keju", tags: ["Traditional"], image: "https://images.pexels.com/photos/372851/pexels-photo-372851.jpeg?auto=compress&cs=tinysrgb&w=600" },
+            { id: 10, name: "Kopi Tarik", price: 28000, priceFormat: "28K", category: "coffee", desc: "Kopi dengan teknik tarik khas Malaysia", tags: ["Popular"], image: "https://images.pexels.com/photos/4331353/pexels-photo-4331353.jpeg?auto=compress&cs=tinysrgb&w=600" }
+        ];
+
+        // ===== DATA PESANAN =====
+        let orders = [];
+        let pendingOrdersCount = 0;
+        
+        // Load orders dari Firebase atau localStorage
+        function loadOrders() {
+            if (firebaseInitialized && database) {
+                // Firebase mode - realtime listener
+                const ordersRef = database.ref('orders');
+                ordersRef.on('value', (snapshot) => {
+                    const data = snapshot.val();
+                    if (data) {
+                        // Konversi object Firebase ke array
+                        orders = Object.keys(data).map(key => {
+                            return {
+                                ...data[key],
+                                firebaseKey: key // Simpan key Firebase untuk update/delete
+                            };
+                        });
+                        console.log("📦 Orders loaded from Firebase:", orders.length);
+                    } else {
+                        orders = [];
+                        console.log("📭 No orders in Firebase");
+                    }
+                    
+                    // Hitung pesanan menunggu
+                    const previousCount = pendingOrdersCount;
+                    pendingOrdersCount = orders.filter(o => o.status === 'menunggu').length;
+                    
+                    // Update notifikasi badge
+                    updateKasirNotification();
+                    
+                    // Jika ada pesanan baru, tampilkan notifikasi popup
+                    if (pendingOrdersCount > previousCount) {
+                        const newOrders = orders.filter(o => o.status === 'menunggu');
+                        if (newOrders.length > 0) {
+                            const latestOrder = newOrders[newOrders.length - 1];
+                            showNotification('📢 Pesanan Baru!', `${latestOrder.customer} memesan ${latestOrder.item}`);
+                            
+                            // Play sound notifikasi (opsional)
+                            try {
+                                const audio = new Audio('https://www.soundjay.com/misc/sounds/bell-ringing-05.mp3');
+                                audio.play().catch(e => console.log("Audio play failed:", e));
+                            } catch (e) {
+                                console.log("Audio not supported");
+                            }
+                        }
+                    }
+                    
+                    // Refresh dashboard if open
+                    if (document.getElementById('dashboardOverlay').style.display === 'flex') {
+                        showDashboardContent(currentSection);
+                    }
+                }, (error) => {
+                    console.error("❌ Firebase load error:", error);
+                    // Fallback ke localStorage
+                    loadFromLocalStorage();
+                });
+            } else {
+                // LocalStorage mode
+                loadFromLocalStorage();
+            }
+        }
+
+        function loadFromLocalStorage() {
+            try {
+                orders = JSON.parse(localStorage.getItem('orders')) || [];
+                console.log("📦 Orders loaded from localStorage:", orders.length);
+                pendingOrdersCount = orders.filter(o => o.status === 'menunggu').length;
+                updateKasirNotification();
+                if (document.getElementById('dashboardOverlay').style.display === 'flex') {
+                    showDashboardContent(currentSection);
+                }
+            } catch (e) {
+                console.error("Error loading from localStorage:", e);
+                orders = [];
+            }
+        }
+
+        // Save order ke Firebase atau localStorage
+        function saveOrder(order) {
+            console.log("💾 Saving order:", order);
+            
+            if (firebaseInitialized && database) {
+                // Firebase mode
+                const ordersRef = database.ref('orders');
+                const newOrderRef = ordersRef.push();
+                newOrderRef.set(order)
+                    .then(() => {
+                        console.log("✅ Order saved to Firebase successfully");
+                        // Tidak perlu update orders array karena listener akan otomatis update
+                    })
+                    .catch((error) => {
+                        console.error("❌ Error saving to Firebase:", error);
+                        // Fallback ke localStorage
+                        saveToLocalStorage(order);
+                    });
+            } else {
+                // LocalStorage mode
+                saveToLocalStorage(order);
+            }
+        }
+
+        function saveToLocalStorage(order) {
+            orders.push(order);
+            localStorage.setItem('orders', JSON.stringify(orders));
+            console.log("✅ Order saved to localStorage");
+            
+            // Update pending count
+            pendingOrdersCount = orders.filter(o => o.status === 'menunggu').length;
+            
+            // Update UI
+            updateKasirNotification();
+            showNotification('📢 Pesanan Baru!', `${order.customer} memesan ${order.item}`);
+            
+            if (document.getElementById('dashboardOverlay').style.display === 'flex') {
+                showDashboardContent(currentSection);
+            }
+        }
+
+        // Update order di Firebase atau localStorage
+        function updateOrder(orderId, updatedOrder) {
+            console.log("🔄 Updating order:", orderId, updatedOrder);
+            
+            if (firebaseInitialized && database) {
+                // Firebase mode - cari berdasarkan firebaseKey
+                const order = orders.find(o => o.id === orderId);
+                if (order && order.firebaseKey) {
+                    const ordersRef = database.ref('orders/' + order.firebaseKey);
+                    ordersRef.set(updatedOrder)
+                        .then(() => {
+                            console.log("✅ Order updated in Firebase");
+                        })
+                        .catch((error) => {
+                            console.error("❌ Error updating in Firebase:", error);
+                            // Fallback ke localStorage
+                            updateInLocalStorage(orderId, updatedOrder);
+                        });
+                } else {
+                    console.warn("⚠️ Order not found or no firebaseKey");
+                }
+            } else {
+                // LocalStorage mode
+                updateInLocalStorage(orderId, updatedOrder);
+            }
+        }
+
+        function updateInLocalStorage(orderId, updatedOrder) {
+            const index = orders.findIndex(o => o.id === orderId);
+            if (index !== -1) {
+                orders[index] = updatedOrder;
+                localStorage.setItem('orders', JSON.stringify(orders));
+                console.log("✅ Order updated in localStorage");
+                
+                // Update UI
+                pendingOrdersCount = orders.filter(o => o.status === 'menunggu').length;
+                updateKasirNotification();
+                
+                if (document.getElementById('dashboardOverlay').style.display === 'flex') {
+                    showDashboardContent(currentSection);
+                }
+            }
+        }
+
+        // Delete order dari Firebase atau localStorage
+        function deleteOrderFromDB(orderId) {
+            console.log("🗑️ Deleting order:", orderId);
+            
+            if (firebaseInitialized && database) {
+                // Firebase mode
+                const order = orders.find(o => o.id === orderId);
+                if (order && order.firebaseKey) {
+                    const ordersRef = database.ref('orders/' + order.firebaseKey);
+                    ordersRef.remove()
+                        .then(() => {
+                            console.log("✅ Order deleted from Firebase");
+                        })
+                        .catch((error) => {
+                            console.error("❌ Error deleting from Firebase:", error);
+                            // Fallback ke localStorage
+                            deleteFromLocalStorage(orderId);
+                        });
+                } else {
+                    console.warn("⚠️ Order not found or no firebaseKey");
+                }
+            } else {
+                // LocalStorage mode
+                deleteFromLocalStorage(orderId);
+            }
+        }
+
+        function deleteFromLocalStorage(orderId) {
+            orders = orders.filter(o => o.id !== orderId);
+            localStorage.setItem('orders', JSON.stringify(orders));
+            console.log("✅ Order deleted from localStorage");
+            
+            // Update UI
+            pendingOrdersCount = orders.filter(o => o.status === 'menunggu').length;
+            updateKasirNotification();
+            
+            if (document.getElementById('dashboardOverlay').style.display === 'flex') {
+                showDashboardContent(currentSection);
+            }
+        }
+
+        // Load orders saat awal
+        loadOrders();
+
+        // ===== VARIABEL =====
+        let calculatorValue = '0';
+        let currentSection = 'orders';
+        let currentActiveMenuItem = null;
+        let selectedItem = { name: '', price: 0 };
+
+        // ===== ELEMEN DOM =====
+        const menuGrid = document.getElementById('menu-grid');
+        const categoryBtns = document.querySelectorAll('.menu-cat-btn');
+        const loginModal = document.getElementById('loginModal');
+        const dashboardOverlay = document.getElementById('dashboardOverlay');
+        const orderModal = document.getElementById('orderModal');
+        const kasirButton = document.getElementById('kasirButton');
+        const loginButton = document.getElementById('loginButton');
+        const logoutButton = document.getElementById('logoutButton');
+        const closeModal = document.getElementById('closeModal');
+        const cancelOrder = document.getElementById('cancelOrder');
+        const confirmOrder = document.getElementById('confirmOrder');
+        const customerNameInput = document.getElementById('customerName');
+        const orderDetail = document.getElementById('orderDetail');
+        const loginError = document.getElementById('loginError');
+        const notification = document.getElementById('notification');
+        const dashboardContent = document.getElementById('dashboardContent');
+        const menuItems = document.querySelectorAll('.dashboard-menu-item');
+        const kasirNotification = document.getElementById('kasirNotification');
+
+        // ===== RENDER MENU =====
+        function renderMenu(category = 'all') {
+            const filteredMenu = category === 'all' ? menuData : menuData.filter(item => item.category === category);
+            menuGrid.innerHTML = filteredMenu.map(item => `
+                <div class="menu-item">
+                    <div class="menu-item-img"><img src="${item.image}" alt="${item.name}" loading="lazy"></div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <h3 class="menu-item-name">${item.name}</h3>
+                            <span class="menu-item-price">${item.priceFormat}</span>
+                        </div>
+                        <p class="menu-item-desc">${item.desc}</p>
+                        <div class="menu-tags">${item.tags.map(tag => `<span class="menu-tag">${tag}</span>`).join('')}</div>
+                        <button class="btn-order" data-name="${item.name}" data-price="${item.price}">
+                            <i class="fas fa-shopping-cart"></i> Pesan Sekarang
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+
+            // Tambah event listener ke semua tombol order
+            document.querySelectorAll('.btn-order').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const name = this.dataset.name;
+                    const price = parseInt(this.dataset.price);
+                    openOrderModal(name, price);
+                });
+            });
+        }
+
+        // FILTER MENU
+        categoryBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                categoryBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                renderMenu(btn.dataset.category);
+            });
+        });
+
+        renderMenu();
+
+        // ===== MODAL PESANAN =====
+        function openOrderModal(itemName, itemPrice) {
+            selectedItem = { name: itemName, price: itemPrice };
+            orderDetail.innerHTML = `
+                <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                    <span><strong>${itemName}</strong></span>
+                    <span style="color: #8b6e4b;">Rp ${itemPrice.toLocaleString('id-ID')}</span>
+                </div>
+            `;
+            customerNameInput.value = '';
+            orderModal.style.display = 'flex';
+        }
+
+        function closeOrderModal() {
+            orderModal.style.display = 'none';
+            customerNameInput.value = '';
+        }
+
+        function confirmOrderHandler() {
+            const customerName = customerNameInput.value.trim();
+            if (!customerName) {
+                alert('Masukkan nama Anda!');
+                return;
+            }
+
+            // Buat pesanan baru
+            const newOrder = {
+                id: Date.now(),
+                customer: customerName,
+                item: selectedItem.name,
+                price: selectedItem.price,
+                status: 'menunggu',
+                time: new Date().toLocaleString('id-ID'),
+                source: 'web',
+                device: /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ? 'mobile' : 'desktop',
+                timestamp: firebase.database?.ServerValue?.TIMESTAMP || Date.now()
+            };
+            
+            saveOrder(newOrder);
+            
+            // Tampilkan notifikasi ke pelanggan
+            showNotification('✅ Pesanan Berhasil!', `Terima kasih ${customerName}, pesanan Anda sudah masuk`);
+            
+            closeOrderModal();
+        }
+
+        // ===== NOTIFIKASI =====
+        function showNotification(title, message) {
+            notification.style.display = 'block';
+            notification.innerHTML = `
+                <div class="notification">
+                    <i class="fas ${title.includes('Berhasil') ? 'fa-check-circle' : 'fa-bell'}"></i>
+                    <div>
+                        <div style="font-weight:700;">${title}</div>
+                        <div>${message}</div>
+                    </div>
+                </div>
+            `;
+            
+            setTimeout(() => {
+                const notifElement = document.querySelector('.notification');
+                if (notifElement) {
+                    notifElement.classList.add('fade-out');
+                    setTimeout(() => {
+                        notification.style.display = 'none';
+                        notifElement.classList.remove('fade-out');
+                    }, 300);
+                }
+            }, 3000);
+        }
+
+        // ===== UPDATE NOTIFIKASI KASIR =====
+        function updateKasirNotification() {
+            const pendingOrders = orders.filter(o => o.status === 'menunggu').length;
+            const badge = document.getElementById('kasirNotification');
+            
+            if (pendingOrders > 0) {
+                badge.style.display = 'flex';
+                badge.textContent = pendingOrders;
+                console.log("🔔 Notifikasi badge diupdate:", pendingOrders);
+            } else {
+                badge.style.display = 'none';
+                console.log("🔕 Tidak ada notifikasi");
+            }
+        }
+
+        // ===== LOGIN =====
+        function showLoginModal() {
+            loginModal.style.display = 'flex';
+        }
+
+        function hideLoginModal() {
+            loginModal.style.display = 'none';
+        }
+
+        function handleLogin() {
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            if (email === 'kopkit@gmail.com' && password === 'kopkit123') {
+                hideLoginModal();
+                dashboardOverlay.style.display = 'flex';
+                // Set active menu pertama
+                if (menuItems.length > 0) {
+                    showDashboardContent('orders');
+                }
+                loginError.style.display = 'none';
+                
+                // Tampilkan jumlah pesanan saat login
+                const pendingCount = orders.filter(o => o.status === 'menunggu').length;
+                if (pendingCount > 0) {
+                    showNotification('📋 Ada pesanan baru', `${pendingCount} pesanan menunggu diproses`);
+                }
+            } else {
+                loginError.style.display = 'block';
+            }
+        }
+
+        function logout() {
+            dashboardOverlay.style.display = 'none';
+            showLoginModal();
+        }
+
+        // ===== DASHBOARD KASIR =====
+        function showDashboardContent(section) {
+            console.log("📊 Showing dashboard section:", section, "Total orders:", orders.length);
+            
+            // Update active menu
+            menuItems.forEach(item => {
+                item.classList.remove('active');
+                if (item.dataset.section === section) {
+                    item.classList.add('active');
+                }
+            });
+            
+            currentSection = section;
+            
+            let html = '';
+            
+            if (section === 'orders') {
+                const pendingOrders = orders.filter(o => o.status === 'menunggu');
+                console.log("⏳ Pending orders:", pendingOrders.length);
+                
+                html = `
+                    <div class="dashboard-header">
+                        <h2><i class="fas fa-clipboard-list"></i> Pesanan Masuk</h2>
+                        <button class="btn-close-dashboard" onclick="closeDashboard()"><i class="fas fa-times"></i></button>
+                    </div>
+                    <div style="margin-bottom: 15px; color: #27ae60; display: flex; align-items: center; gap: 10px;">
+                        <i class="fas fa-globe"></i> Online • Real-time
+                        <span style="background: #f39c12; color: white; padding: 3px 10px; border-radius: 20px; font-size: 0.8rem;">
+                            ${pendingOrders.length} menunggu
+                        </span>
+                    </div>
+                    <table class="orders-table">
+                        <thead>
+                            <tr><th>Waktu</th><th>Pelanggan</th><th>Menu</th><th>Harga</th><th>Status</th><th>Device</th><th>Aksi</th></tr>
+                        </thead>
+                        <tbody>
+                            ${pendingOrders.length ? pendingOrders.map(o => `
+                                <tr>
+                                    <td>${o.time}</td>
+                                    <td>${o.customer}</td>
+                                    <td>${o.item}</td>
+                                    <td>Rp ${o.price.toLocaleString('id-ID')}</td>
+                                    <td><span class="status-badge status-menunggu">Menunggu</span></td>
+                                    <td><i class="fas ${o.device === 'mobile' ? 'fa-mobile-alt' : 'fa-laptop'}"></i> ${o.device}</td>
+                                    <td>
+                                        <button class="btn-action btn-proses" onclick="processOrder(${o.id})">Proses</button>
+                                        <button class="btn-action btn-hapus" onclick="deleteOrder(${o.id})">Hapus</button>
+                                    </td>
+                                </tr>
+                            `).join('') : '<tr><td colspan="7" style="text-align:center; padding: 30px;">Tidak ada pesanan menunggu</td></tr>'}
+                        </tbody>
+                    </table>
+                `;
+            }
+            else if (section === 'process') {
+                const processOrders = orders.filter(o => o.status === 'diproses');
+                html = `
+                    <div class="dashboard-header">
+                        <h2><i class="fas fa-cogs"></i> Sedang Diproses</h2>
+                        <button class="btn-close-dashboard" onclick="closeDashboard()"><i class="fas fa-times"></i></button>
+                    </div>
+                    <table class="orders-table">
+                        <thead>
+                            <tr><th>Waktu</th><th>Pelanggan</th><th>Menu</th><th>Harga</th><th>Status</th><th>Aksi</th></tr>
+                        </thead>
+                        <tbody>
+                            ${processOrders.length ? processOrders.map(o => `
+                                <tr>
+                                    <td>${o.time}</td>
+                                    <td>${o.customer}</td>
+                                    <td>${o.item}</td>
+                                    <td>Rp ${o.price.toLocaleString('id-ID')}</td>
+                                    <td><span class="status-badge status-diproses">Diproses</span></td>
+                                    <td>
+                                        <button class="btn-action btn-selesai" onclick="completeOrder(${o.id})">Selesai</button>
+                                        <button class="btn-action btn-hapus" onclick="deleteOrder(${o.id})">Hapus</button>
+                                    </td>
+                                </tr>
+                            `).join('') : '<tr><td colspan="6" style="text-align:center; padding: 30px;">Tidak ada pesanan diproses</td></tr>'}
+                        </tbody>
+                    </table>
+                `;
+            }
+            else if (section === 'history') {
+                const completedOrders = orders.filter(o => o.status === 'selesai');
+                const totalPendapatan = completedOrders.reduce((sum, order) => sum + order.price, 0);
+                
+                html = `
+                    <div class="dashboard-header">
+                        <h2><i class="fas fa-history"></i> Riwayat Pesanan</h2>
+                        <button class="btn-close-dashboard" onclick="closeDashboard()"><i class="fas fa-times"></i></button>
+                    </div>
+                    
+                    <div class="history-list">
+                        ${completedOrders.length ? completedOrders.map(o => `
+                            <div class="history-item">
+                                <div class="history-info">
+                                    <h4>${o.customer}</h4>
+                                    <p>${o.item} - Rp ${o.price.toLocaleString('id-ID')} • ${o.time}</p>
+                                </div>
+                                <div>
+                                    <span class="history-status">Selesai ✓</span>
+                                    <button class="btn-action btn-hapus" onclick="deleteOrder(${o.id})" style="margin-left: 10px;">Hapus</button>
+                                </div>
+                            </div>
+                        `).join('') : '<p style="text-align:center; padding: 30px;">Belum ada riwayat pesanan selesai</p>'}
+                    </div>
+                    
+                    <!-- SECTION PRINT RIWAYAT -->
+                    <div class="print-section">
+                        <h3 style="margin-bottom: 15px; color: #2c241c;">
+                            <i class="fas fa-print"></i> Cetak Riwayat Pesanan (1 Lembar)
+                        </h3>
+                        
+                        <div class="print-preview">
+                            <div style="text-align: center; margin-bottom: 15px;">
+                                <h4 style="color: #2c241c;">KOPKIT x SAVÈY Pondok</h4>
+                                <p style="color: #6b5a4b;">Jl. Pondok No.106, Padang</p>
+                                <p style="color: #6b5a4b;">${new Date().toLocaleDateString('id-ID', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}</p>
+                                <hr style="border: 1px solid #b28b5c; margin: 10px 0;">
+                            </div>
+                            
+                            <table style="width: 100%; border-collapse: collapse;">
+                                <thead>
+                                    <tr style="background: #f0e1d0; border-bottom: 2px solid #b28b5c;">
+                                        <th style="padding: 8px; text-align: left;">No</th>
+                                        <th style="padding: 8px; text-align: left;">Pelanggan</th>
+                                        <th style="padding: 8px; text-align: left;">Menu</th>
+                                        <th style="padding: 8px; text-align: right;">Harga</th>
+                                        <th style="padding: 8px; text-align: left;">Waktu</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    ${completedOrders.length ? completedOrders.map((o, index) => `
+                                        <tr style="border-bottom: 1px solid #e8d9cc;">
+                                            <td style="padding: 8px;">${index + 1}</td>
+                                            <td style="padding: 8px;">${o.customer}</td>
+                                            <td style="padding: 8px;">${o.item}</td>
+                                            <td style="padding: 8px; text-align: right;">Rp ${o.price.toLocaleString('id-ID')}</td>
+                                            <td style="padding: 8px;">${o.time}</td>
+                                        </tr>
+                                    `).join('') : '<tr><td colspan="5" style="padding: 20px; text-align: center;">Belum ada data pesanan selesai</td></tr>'}
+                                </tbody>
+                            </table>
+                            
+                            ${completedOrders.length > 0 ? `
+                            <div style="margin-top: 20px; border-top: 2px solid #2c241c; padding-top: 15px;">
+                                <div style="display: flex; justify-content: space-between; font-weight: bold;">
+                                    <span>TOTAL PENDAPATAN</span>
+                                    <span>Rp ${totalPendapatan.toLocaleString('id-ID')}</span>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; margin-top: 5px;">
+                                    <span>Total Pesanan Selesai</span>
+                                    <span>${completedOrders.length} item</span>
+                                </div>
+                            </div>
+                            
+                            <div style="text-align: center; margin-top: 25px; color: #8b6e4b; font-style: italic;">
+                                <p>Terima kasih telah menggunakan layanan kami</p>
+                                <p>✦ KOPKIT x SAVÈY Pondok ✦</p>
+                                <p style="margin-top: 10px; font-size: 0.8rem;">Dicetak pada: ${new Date().toLocaleString('id-ID')}</p>
+                            </div>
+                            ` : ''}
+                        </div>
+                        
+                        <div style="display: flex; gap: 15px; justify-content: center; margin-top: 20px;">
+                            <button class="btn-print" onclick="window.print()">
+                                <i class="fas fa-print"></i> Print Riwayat (1 Lembar)
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }
+            else if (section === 'stats') {
+                const totalOrders = orders.length;
+                const pending = orders.filter(o => o.status === 'menunggu').length;
+                const process = orders.filter(o => o.status === 'diproses').length;
+                const completed = orders.filter(o => o.status === 'selesai').length;
+                const totalPendapatan = orders
+                    .filter(o => o.status === 'selesai')
+                    .reduce((sum, order) => sum + order.price, 0);
+                
+                html = `
+                    <div class="dashboard-header">
+                        <h2><i class="fas fa-chart-bar"></i> Statistik + Kalkulator</h2>
+                        <button class="btn-close-dashboard" onclick="closeDashboard()"><i class="fas fa-times"></i></button>
+                    </div>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <i class="fas fa-shopping-cart"></i>
+                            <h4>${totalOrders}</h4>
+                            <p>Total Pesanan</p>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-clock"></i>
+                            <h4>${pending}</h4>
+                            <p>Menunggu</p>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-cogs"></i>
+                            <h4>${process}</h4>
+                            <p>Diproses</p>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-check-circle"></i>
+                            <h4>${completed}</h4>
+                            <p>Selesai</p>
+                        </div>
+                        <div class="stat-card pendapatan-card" style="grid-column: span 4;">
+                            <i class="fas fa-money-bill-wave"></i>
+                            <h4>Rp ${totalPendapatan.toLocaleString('id-ID')}</h4>
+                            <p>Total Pendapatan</p>
+                        </div>
+                    </div>
+                    
+                    <div class="kalkulator-container">
+                        <div class="kalkulator-title">
+                            <i class="fas fa-calculator"></i> Kalkulator
+                        </div>
+                        <div class="kalkulator-display" id="calculatorDisplay">Rp 0</div>
+                        <div class="kalkulator-buttons">
+                            <button class="kalkulator-btn" onclick="calculatorInput('7')">7</button>
+                            <button class="kalkulator-btn" onclick="calculatorInput('8')">8</button>
+                            <button class="kalkulator-btn" onclick="calculatorInput('9')">9</button>
+                            <button class="kalkulator-btn operator" onclick="calculatorOperator('+')">+</button>
+                            <button class="kalkulator-btn" onclick="calculatorInput('4')">4</button>
+                            <button class="kalkulator-btn" onclick="calculatorInput('5')">5</button>
+                            <button class="kalkulator-btn" onclick="calculatorInput('6')">6</button>
+                            <button class="kalkulator-btn operator" onclick="calculatorOperator('-')">-</button>
+                            <button class="kalkulator-btn" onclick="calculatorInput('1')">1</button>
+                            <button class="kalkulator-btn" onclick="calculatorInput('2')">2</button>
+                            <button class="kalkulator-btn" onclick="calculatorInput('3')">3</button>
+                            <button class="kalkulator-btn operator" onclick="calculatorOperator('*')">×</button>
+                            <button class="kalkulator-btn" onclick="calculatorInput('0')">0</button>
+                            <button class="kalkulator-btn" onclick="calculatorInput('00')">00</button>
+                            <button class="kalkulator-btn" onclick="calculatorClear()">C</button>
+                            <button class="kalkulator-btn" onclick="calculatorBackspace()">⌫</button>
+                            <button class="kalkulator-btn equals" onclick="calculatorEquals()">=</button>
+                        </div>
+                    </div>
+                `;
+            }
+            else {
+                html = `
+                    <div class="dashboard-header">
+                        <h2><i class="fas fa-cog"></i> Pengaturan</h2>
+                        <button class="btn-close-dashboard" onclick="closeDashboard()"><i class="fas fa-times"></i></button>
+                    </div>
+                    <div style="background: white; padding: 30px; border-radius: 20px;">
+                        <h3 style="margin-bottom: 20px;">Pengaturan Sistem</h3>
+                        <p><i class="fas fa-database"></i> Total Data Pesanan: ${orders.length}</p>
+                        <p><i class="fas fa-cloud"></i> Mode: ${firebaseInitialized ? 'Firebase Online' : 'LocalStorage'}</p>
+                        <p><i class="fas fa-globe"></i> URL Website: ${window.location.href}</p>
+                        <button onclick="clearAllData()" style="margin-top: 20px; padding: 10px 20px; background: #c0392b; color: white; border: none; border-radius: 10px; cursor: pointer;">
+                            <i class="fas fa-trash"></i> Hapus Semua Data
+                        </button>
+                    </div>
+                `;
+            }
+            
+            dashboardContent.innerHTML = html;
+        }
+
+        // FUNGSI-FUNGSI DASHBOARD
+        window.closeDashboard = function() {
+            dashboardOverlay.style.display = 'none';
+        };
+
+        window.processOrder = function(orderId) {
+            console.log("⚙️ Processing order:", orderId);
+            const order = orders.find(o => o.id === orderId);
+            if (order) {
+                order.status = 'diproses';
+                updateOrder(orderId, order);
+                showNotification('⏳ Pesanan Diproses', `Pesanan ${order.customer} sedang diproses`);
+                // UI akan update via listener
+            }
+        };
+
+        window.completeOrder = function(orderId) {
+            console.log("✅ Completing order:", orderId);
+            const order = orders.find(o => o.id === orderId);
+            if (order) {
+                order.status = 'selesai';
+                updateOrder(orderId, order);
+                showNotification('✨ Pesanan Selesai', `Pesanan ${order.customer} telah selesai`);
+                // UI akan update via listener
+            }
+        };
+
+        window.deleteOrder = function(orderId) {
+            if (confirm('Apakah Anda yakin ingin menghapus pesanan ini?')) {
+                console.log("🗑️ Deleting order:", orderId);
+                deleteOrderFromDB(orderId);
+                // UI akan update via listener
+            }
+        };
+
+        window.clearAllData = function() {
+            if (confirm('PERINGATAN: Semua data pesanan akan dihapus permanen! Lanjutkan?')) {
+                console.log("🧹 Clearing all data");
+                if (firebaseInitialized && database) {
+                    // Firebase mode
+                    database.ref('orders').remove()
+                        .then(() => {
+                            console.log("✅ All orders deleted from Firebase");
+                            showNotification('🗑️ Semua Data Dihapus', 'Data pesanan telah dikosongkan');
+                        })
+                        .catch((error) => {
+                            console.error("❌ Error deleting all orders:", error);
+                        });
+                } else {
+                    // LocalStorage mode
+                    orders = [];
+                    localStorage.setItem('orders', JSON.stringify(orders));
+                    pendingOrdersCount = 0;
+                    updateKasirNotification();
+                    showDashboardContent('settings');
+                    showNotification('🗑️ Semua Data Dihapus', 'Data pesanan telah dikosongkan');
+                }
+            }
+        };
+
+        // FUNGSI KALKULATOR
+        window.calculatorInput = function(value) {
+            if (calculatorValue === '0') {
+                calculatorValue = value;
+            } else {
+                calculatorValue += value;
+            }
+            document.getElementById('calculatorDisplay').textContent = 'Rp ' + calculatorValue;
+        };
+
+        window.calculatorOperator = function(op) {
+            calculatorValue += ' ' + op + ' ';
+            document.getElementById('calculatorDisplay').textContent = 'Rp ' + calculatorValue;
+        };
+
+        window.calculatorClear = function() {
+            calculatorValue = '0';
+            document.getElementById('calculatorDisplay').textContent = 'Rp 0';
+        };
+
+        window.calculatorBackspace = function() {
+            calculatorValue = calculatorValue.slice(0, -1);
+            if (calculatorValue === '') calculatorValue = '0';
+            document.getElementById('calculatorDisplay').textContent = 'Rp ' + calculatorValue;
+        };
+
+        window.calculatorEquals = function() {
+            try {
+                let expression = calculatorValue.replace(/×/g, '*').replace(/÷/g, '/');
+                const result = eval(expression);
+                calculatorValue = result.toString();
+                document.getElementById('calculatorDisplay').textContent = 'Rp ' + result.toLocaleString('id-ID');
+            } catch (e) {
+                document.getElementById('calculatorDisplay').textContent = 'Error';
+                calculatorValue = '0';
+            }
+        };
+
+        // ===== EVENT LISTENERS =====
+        kasirButton.addEventListener('click', showLoginModal);
+        loginButton.addEventListener('click', handleLogin);
+        logoutButton.addEventListener('click', logout);
+        closeModal.addEventListener('click', closeOrderModal);
+        cancelOrder.addEventListener('click', closeOrderModal);
+        confirmOrder.addEventListener('click', confirmOrderHandler);
+
+        // Close modal when clicking outside
+        window.addEventListener('click', function(event) {
+            if (event.target === loginModal) {
+                loginModal.style.display = 'none';
+            }
+            if (event.target === dashboardOverlay) {
+                dashboardOverlay.style.display = 'none';
+            }
+            if (event.target === orderModal) {
+                closeOrderModal();
+            }
+        });
+
+        // Menu items click
+        menuItems.forEach(item => {
+            item.addEventListener('click', function() {
+                showDashboardContent(this.dataset.section);
+            });
+        });
+
+        // Smooth scroll untuk nav links
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Active nav link on scroll
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            let current = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= sectionTop && scrollY < sectionTop + sectionHeight) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // INIT AOS
+        AOS.init({
+            duration: 1200,
+            once: false,
+            mirror: true
+        });
+
+        // Test Firebase connection
+        if (firebaseInitialized && database) {
+            console.log("🔥 Firebase is ready for real-time orders");
+        } else {
+            console.log("💾 Using localStorage fallback");
+        }
+
+        // Cek koneksi online/offline
+        window.addEventListener('online', function() {
+            showNotification('📶 Online', 'Koneksi internet tersambung');
+            if (!firebaseInitialized) {
+                // Coba inisialisasi ulang Firebase
+                try {
+                    firebase.initializeApp(firebaseConfig);
+                    database = firebase.database();
+                    firebaseInitialized = true;
+                    loadOrders();
+                    showNotification('🔥 Firebase Connected', 'Real-time mode aktif');
+                } catch (e) {
+                    console.log("Still using localStorage");
+                }
+            }
+        });
+
+        window.addEventListener('offline', function() {
+            showNotification('📴 Offline', 'Menggunakan mode lokal');
+        });
+    </script>
 </body>
 </html>
